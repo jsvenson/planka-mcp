@@ -180,6 +180,21 @@ Restart your agent afterwards. `setup` replaces a `planka` entry the agent alrea
 
 Run `setup` again to change the key or password, to switch between them, or to add an agent you installed since. Enter at a prompt keeps the saved value, but a saved key or password is offered only for the URL it was saved with. A pipe works instead of the prompts: `setup` then reads one answer per line.
 
+## Updating
+
+Upgrade the way you installed, then restart your agent:
+
+| Installed with | Upgrade |
+|---|---|
+| npx | Nothing to run: `npx -y @sierikov/planka-mcp@latest` fetches the newest release when the agent starts the server |
+| go install | `go install github.com/sierikov/planka-mcp/cmd/planka-mcp@latest` |
+| A downloaded binary or `.mcpb` | Download the new one for your platform from the [latest release](https://github.com/sierikov/planka-mcp/releases/latest) |
+| Docker | `docker pull ghcr.io/sierikov/planka-mcp:latest`, then recreate the container |
+
+`planka-mcp version` prints the version you have. In stdio mode the server checks GitHub for a newer release at most once a day and asks your agent to tell you about it, with the upgrade command for your install; `PLANKA_MCP_NO_UPDATE_CHECK` turns that off.
+
+Before 1.0, a release may rename or remove tool parameters. Its release notes list those changes under **Breaking**; they matter only if you pass tool arguments yourself, for example in a script or a saved prompt.
+
 ## Setup
 
 Pick the setup that fits, or let [`planka-mcp setup`](#set-up-with-planka-mcp-setup) do the stdio one for you. Stdio runs on your own machine with your own key or login; HTTP is a server you (or your team) host, where each client sends its own key.
