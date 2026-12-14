@@ -2,7 +2,7 @@ module github.com/sierikov/planka-mcp
 
 go 1.26.0
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 tool github.com/vektra/mockery/v3
 
