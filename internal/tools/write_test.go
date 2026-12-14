@@ -105,33 +105,30 @@ func TestUpdateCardEmptyDueClears(t *testing.T) {
 		}
 		raw, err := json.Marshal(tool.InputSchema)
 		require.NoError(t, err)
-		assert.Contains(t, string(raw), "or null/empty string to clear")
+		assert.Contains(t, string(raw), "an empty string clears it")
 	}
 }
 
-// TestUpdateCardNullDueClears: the schema allows "due": null, and spec §7 says null clears the due
-// date, so an explicit null must not be read as "left out".
-func TestUpdateCardNullDueClears(t *testing.T) {
+// TestUpdateCardNullLeavesFieldsUnchanged is a rename as OpenAI's strict mode
+// sends it, with every other field null: only the title may change, so a null
+// due must not clear the due date.
+func TestUpdateCardNullLeavesFieldsUnchanged(t *testing.T) {
 	cards := NewMockCardService(t)
-	var got []service.UpdateCard
+	var got service.UpdateCard
 	cards.EXPECT().Update(mock.Anything, mock.Anything).
 		RunAndReturn(func(_ context.Context, in service.UpdateCard) (*service.WriteResult, error) {
-			got = append(got, in)
-			return &service.WriteResult{Card: service.CardSummary{ID: "c1", Title: "A"}}, nil
-		})
+			got = in
+			return &service.WriteResult{Card: service.CardSummary{ID: "c1", Title: "B"}}, nil
+		}).Once()
 	session := connect(t, Deps{Cards: cards})
 
-	res := call(t, session, "update_card", map[string]any{"card": "a", "due": nil, "title": nil})
-	require.False(t, res.IsError, resultText(t, res))
-	call(t, session, "update_card", map[string]any{"card": "a", "due": "2026-10-20"})
+	res := call(t, session, "update_card", map[string]any{
+		"card": "a", "title": "B", "description": nil, "due": nil, "due_completed": nil,
+		"add_labels": nil, "remove_labels": nil, "add_assignees": nil, "remove_assignees": nil,
+	})
 
-	require.Len(t, got, 2)
-	require.NotNil(t, got[0].Due, "a null due is a pointer to an empty string")
-	assert.Empty(t, *got[0].Due)
-	assert.Nil(t, got[0].Title, "null stays \"left out\" for the other fields")
-	assert.Equal(t, "a", got[0].Card.Ref, "the other fields still decode")
-	require.NotNil(t, got[1].Due)
-	assert.Equal(t, "2026-10-20", *got[1].Due)
+	require.False(t, res.IsError, resultText(t, res))
+	assert.Equal(t, service.UpdateCard{Card: service.CardRef{Ref: "a"}, Title: new("B")}, got)
 }
 
 func TestUpdateCardPassesEverything(t *testing.T) {

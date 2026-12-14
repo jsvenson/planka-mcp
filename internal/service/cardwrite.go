@@ -46,6 +46,15 @@ type UpdateCard struct {
 	Stopwatch                     string
 }
 
+// changesNothing says in names nothing to change. A field left out or null
+// means "unchanged", so such an update is an error rather than a success that
+// did nothing.
+func (in UpdateCard) changesNothing() bool {
+	return in.Title == nil && in.Description == nil && in.Due == nil && in.DueCompleted == nil &&
+		len(in.AddLabels)+len(in.RemoveLabels)+len(in.AddAssignees)+len(in.RemoveAssignees) == 0 &&
+		in.Stopwatch == ""
+}
+
 // WriteResult is the card as it is after a write. CreatedLabels names the
 // board labels the write had to create.
 type WriteResult struct {
@@ -153,6 +162,10 @@ func (c *Cards) Move(ctx context.Context, in MoveCard) (*WriteResult, error) {
 // labels, then the assignees. Adding what is there or removing what is not
 // makes no call.
 func (c *Cards) Update(ctx context.Context, in UpdateCard) (*WriteResult, error) {
+	if in.changesNothing() {
+		return nil, errors.New("nothing to change: give a title, description, due, due_completed, " +
+			"labels or assignees to add or remove, or a stopwatch action")
+	}
 	patch, err := c.validatePatch(in)
 	if err != nil {
 		return nil, err

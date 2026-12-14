@@ -42,7 +42,7 @@ What makes this server different from the other Planka MCP servers:
 | `read_attachment` | Read a file attached to a card: a text file comes as text, 20,000 characters at a time; an image as an image to look at; any other file (PDF, Word, spreadsheet) as it is, for the client to open. Claude Code, for one, saves it to disk and reads it from there. A link gives its URL. Files over 20 MB are refused. Works with an API key, a password login and in HTTP mode | read |
 | `create_card` | Create a card with labels, assignees, a due date and a position; a missing label is created only with `create_labels`, in a colour picked from its name | write |
 | `move_card` | Move a card to another list or board, or to the archive with `list=archive` | write (idempotent) |
-| `update_card` | Edit title, description, due date, labels, assignees or stopwatch; fields left out stay as they are | write (idempotent) |
+| `update_card` | Edit title, description, due date, labels, assignees or stopwatch; fields left out or null stay as they are, and an empty string clears description or due | write (idempotent) |
 | `edit_description` | Change part of a long description without resending it: replace or extend a section (by its outline id from `get_card description=outline`), or replace exact text that occurs once. Answers with a diff; a stale `version` is refused | write (idempotent) |
 | `add_comment` | Comment on a card | write |
 | `update_comment` | Edit the text of a comment | write (idempotent) |

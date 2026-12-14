@@ -1,9 +1,7 @@
 package tools
 
 import (
-	"bytes"
 	"context"
-	"encoding/json"
 	"net/url"
 	"strings"
 
@@ -37,7 +35,7 @@ type updateCardInput struct {
 	Board           string   `json:"board,omitempty" jsonschema:"board to look on when card is a title (ID, URL or name)"`
 	Title           *string  `json:"title,omitempty" jsonschema:"new title"`
 	Description     *string  `json:"description,omitempty" jsonschema:"new description (markdown); it replaces the whole text, and an empty string clears it"`
-	Due             *string  `json:"due,omitempty" jsonschema:"due date: YYYY-MM-DD, YYYY-MM-DD HH:MM or RFC 3339, or null/empty string to clear"`
+	Due             *string  `json:"due,omitempty" jsonschema:"due date: YYYY-MM-DD, YYYY-MM-DD HH:MM or RFC 3339; an empty string clears it"`
 	DueCompleted    *bool    `json:"due_completed,omitempty" jsonschema:"mark the due date done (true) or not done (false)"`
 	AddLabels       []string `json:"add_labels,omitempty" jsonschema:"label names to add; a name the board lacks is an error unless create_labels is set"`
 	CreateLabels    bool     `json:"create_labels,omitempty" jsonschema:"create the labels the board lacks, each in a colour picked from its name (default false, so a typo is not made into a new label)"`
@@ -45,27 +43,6 @@ type updateCardInput struct {
 	AddAssignees    []string `json:"add_assignees,omitempty" jsonschema:"people to assign, by name; \"me\" is you"`
 	RemoveAssignees []string `json:"remove_assignees,omitempty" jsonschema:"people to unassign, by name"`
 	Stopwatch       string   `json:"stopwatch,omitempty" jsonschema:"start, stop or reset the card's stopwatch"`
-}
-
-// UnmarshalJSON decodes the input as encoding/json does, except that an
-// explicit "due": null becomes an empty Due, which clears the due date. Without
-// it null would read as "left out", and the call would silently change nothing.
-// It adds no method the schema sees, so the input schema stays the same.
-func (in *updateCardInput) UnmarshalJSON(data []byte) error {
-	type plain updateCardInput // drops this method, so Unmarshal does not recurse
-	var p plain
-	if err := json.Unmarshal(data, &p); err != nil {
-		return err
-	}
-	var fields map[string]json.RawMessage
-	if err := json.Unmarshal(data, &fields); err != nil {
-		return err
-	}
-	if due, ok := fields["due"]; ok && string(bytes.TrimSpace(due)) == "null" {
-		p.Due = new("")
-	}
-	*in = updateCardInput(p)
-	return nil
 }
 
 type deleteCardInput struct {
@@ -136,8 +113,9 @@ func registerCardWriteTools(server *mcp.Server, cards CardService, zone string, 
 	addTool(server, &mcp.Tool{
 		Name:  "update_card",
 		Title: "Update card",
-		Description: "Use this to edit a Planka card's title, description, due date, labels, assignees or stopwatch; fields you leave out stay as they are, " +
-			"and description replaces the whole text, so read it with get_card first to append. " +
+		Description: "Use this to edit a Planka card's title, description, due date, labels, assignees or stopwatch. " +
+			"Fields left out or null stay as they are, and an empty string clears description or due; " +
+			"description replaces the whole text, so read it with get_card first to append. " +
 			"Returns the card as a compact line with its web url, plus created_labels when create_labels made labels the board lacked.",
 		Annotations: idempotent,
 		InputSchema: updateSchema,

@@ -344,6 +344,15 @@ func TestUpdateFields(t *testing.T) {
 	require.NoError(t, err)
 }
 
+func TestUpdateWithNothingToChangeIsAnError(t *testing.T) {
+	f := newCardsFixture(t) // no expectations: the update reads nothing
+
+	_, err := f.svc.Update(t.Context(), UpdateCard{Card: alphaRef, CreateLabels: true})
+
+	require.EqualError(t, err, "nothing to change: give a title, description, due, due_completed, "+
+		"labels or assignees to add or remove, or a stopwatch action")
+}
+
 func TestUpdateRejectsEmptyTitleAndBadInput(t *testing.T) {
 	f := newCardsFixture(t) // no read or write is expected: validation comes first
 	for name, in := range map[string]UpdateCard{

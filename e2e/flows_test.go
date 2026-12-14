@@ -186,8 +186,8 @@ func TestCreateCardChecklistAndComments(t *testing.T) {
 	require.Len(t, detail.Comments, 1)
 	assert.Equal(t, first.ID, detail.Comments[0].ID)
 
-	cleared := callInto[writeResult](t, s, "update_card", map[string]any{"card": card, "due": nil})
-	assert.Empty(t, cleared.Card.Due, "due: null clears the due date")
+	cleared := callInto[writeResult](t, s, "update_card", map[string]any{"card": card, "due": ""})
+	assert.Empty(t, cleared.Card.Due, "an empty due clears the due date")
 	assert.Nil(t, p.card(t, card).DueDate)
 }
 

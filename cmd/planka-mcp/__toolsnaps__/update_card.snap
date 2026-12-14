@@ -4,7 +4,7 @@
     "openWorldHint": false,
     "readOnlyHint": false
   },
-  "description": "Use this to edit a Planka card's title, description, due date, labels, assignees or stopwatch; fields you leave out stay as they are, and description replaces the whole text, so read it with get_card first to append. Returns the card as a compact line with its web url, plus created_labels when create_labels made labels the board lacked.",
+  "description": "Use this to edit a Planka card's title, description, due date, labels, assignees or stopwatch. Fields left out or null stay as they are, and an empty string clears description or due; description replaces the whole text, so read it with get_card first to append. Returns the card as a compact line with its web url, plus created_labels when create_labels made labels the board lacked.",
   "inputSchema": {
     "additionalProperties": false,
     "properties": {
@@ -48,7 +48,7 @@
         ]
       },
       "due": {
-        "description": "due date: YYYY-MM-DD, YYYY-MM-DD HH:MM or RFC 3339, or null/empty string to clear; a date or time without an offset is in Europe/Berlin, the server's time zone",
+        "description": "due date: YYYY-MM-DD, YYYY-MM-DD HH:MM or RFC 3339; an empty string clears it; a date or time without an offset is in Europe/Berlin, the server's time zone",
         "type": [
           "null",
           "string"
