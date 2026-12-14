@@ -82,7 +82,7 @@ func (a *Attachments) addFile(ctx context.Context, ref CardRef, path, name strin
 	}
 	// No board lock: nothing here plans from the board, and an upload can
 	// take long enough to hold up every other write on it.
-	id, _, err := a.cards.resolve(ctx, ref)
+	id, _, err := a.cards.resolveCard(ctx, ref)
 	if err != nil {
 		return nil, err
 	}
@@ -110,7 +110,7 @@ func (a *Attachments) addLink(ctx context.Context, ref CardRef, link, name strin
 	if err != nil {
 		return nil, err
 	}
-	id, _, err := a.cards.resolve(ctx, ref)
+	id, _, err := a.cards.resolveCard(ctx, ref)
 	if err != nil {
 		return nil, err
 	}

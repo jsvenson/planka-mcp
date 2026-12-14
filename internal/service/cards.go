@@ -92,6 +92,24 @@ func (s *boardSnapshot) overlay(inc planka.BoardIncluded) *boardSnapshot {
 // apart from a kanban list called "Archive".
 const archivedList = "(archived)"
 
+// resolveCard turns a write's card reference into the card's ID and title.
+// An ID or URL costs one card read and no board: a write that does not plan
+// from the board need not download it.
+func (c *Cards) resolveCard(ctx context.Context, ref CardRef) (id, title string, err error) {
+	id, snap, err := c.resolveTarget(ctx, ref)
+	if err != nil {
+		return "", "", err
+	}
+	if snap != nil {
+		return id, snap.cards[id].Name, nil
+	}
+	cr, err := c.api.Card(ctx, id)
+	if err != nil {
+		return "", "", notFound("card", id, err)
+	}
+	return id, cr.Item.Name, nil
+}
+
 // resolve turns a write's card reference into the card's ID and the snapshot
 // of its board. A write that plans from the board uses lockCard instead.
 func (c *Cards) resolve(ctx context.Context, ref CardRef) (string, *boardSnapshot, error) {

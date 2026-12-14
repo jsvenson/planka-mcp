@@ -31,7 +31,7 @@ func (c *Comments) Add(ctx context.Context, ref CardRef, text string) (*AddedCom
 	if strings.TrimSpace(text) == "" {
 		return nil, errors.New("comment text is empty")
 	}
-	id, snap, err := c.cards.resolve(ctx, ref)
+	id, title, err := c.cards.resolveCard(ctx, ref)
 	if err != nil {
 		return nil, err
 	}
@@ -39,7 +39,7 @@ func (c *Comments) Add(ctx context.Context, ref CardRef, text string) (*AddedCom
 	if err != nil {
 		return nil, notFound("card", id, err)
 	}
-	return &AddedComment{ID: cm.ID, Card: snap.cards[id].Name}, nil
+	return &AddedComment{ID: cm.ID, Card: title}, nil
 }
 
 // Update replaces the text of a comment, found by its ID. Empty or

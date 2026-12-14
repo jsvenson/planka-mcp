@@ -39,6 +39,18 @@ func TestAddCommentResolvesTextRef(t *testing.T) {
 	assert.Equal(t, &AddedComment{ID: "cm1", Card: "Alpha"}, got)
 }
 
+func TestAddCommentByIDReadsOnlyTheCard(t *testing.T) {
+	f := newCommentsFixture(t) // no Board expectation: reading the board fails the test
+	f.planka.EXPECT().Card(mock.Anything, "4242").
+		Return(&planka.CardResponse{Item: planka.Card{ID: "4242", BoardID: "b1", Name: "Alpha"}}, nil).Once()
+	f.api.EXPECT().CreateComment(mock.Anything, "4242", "hi").Return(&planka.Comment{ID: "cm1", CardID: "4242"}, nil).Once()
+
+	got, err := f.comments.Add(t.Context(), CardRef{Ref: "4242"}, "hi")
+
+	require.NoError(t, err)
+	assert.Equal(t, &AddedComment{ID: "cm1", Card: "Alpha"}, got)
+}
+
 func TestAddCommentEmptyTextIsErrorBeforeAnyCall(t *testing.T) {
 	f := newCommentsFixture(t)
 

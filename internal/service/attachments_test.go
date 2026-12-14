@@ -115,6 +115,18 @@ func TestAddLink(t *testing.T) {
 	assert.Equal(t, &Attachment{ID: "a2", Name: "https://example.com/docs", Type: "link", URL: "https://example.com/docs"}, got)
 }
 
+func TestAddLinkByIDReadsOnlyTheCard(t *testing.T) {
+	f := newAttachmentsFixture(t) // no Board expectation: reading the board fails the test
+	f.planka.EXPECT().Card(mock.Anything, "4242").
+		Return(&planka.CardResponse{Item: planka.Card{ID: "4242", BoardID: "b1", Name: "Alpha"}}, nil).Once()
+	f.api.EXPECT().CreateLinkAttachment(mock.Anything, "4242", "Docs", "https://example.com/docs").
+		Return(new(linkAttachment("a2", "Docs", "https://example.com/docs")), nil).Once()
+
+	_, err := f.attachments.Add(t.Context(), AddAttachment{Card: CardRef{Ref: "4242"}, URL: "https://example.com/docs", Name: "Docs"})
+
+	require.NoError(t, err)
+}
+
 func TestALongLinkIsNamedByItsHost(t *testing.T) {
 	f := newAttachmentsFixture(t)
 	link := "https://example.com/" + strings.Repeat("x", 200)
