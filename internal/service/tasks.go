@@ -58,6 +58,10 @@ func (t *Tasks) Add(ctx context.Context, ref CardRef, taskList string, items []T
 	if err != nil {
 		return nil, err
 	}
+	// The card is read again here, under the lock, although finding its board
+	// read it already: a call that ran meanwhile may have created the
+	// checklist, and planning from the older read would create it a second
+	// time (TestAddTasksConcurrentCallsCreateOneChecklist).
 	cur, err := t.cards.api.Card(ctx, id)
 	if err != nil {
 		return nil, notFound("card", id, err)
