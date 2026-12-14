@@ -9,7 +9,7 @@
     "additionalProperties": false,
     "properties": {
       "assignee": {
-        "description": "only cards assigned to this person, by name; \"me\" is you",
+        "description": "only cards assigned to this person, by name or ID; \"me\" is you",
         "type": "string"
       },
       "board": {
@@ -31,7 +31,7 @@
         "type": "boolean"
       },
       "label": {
-        "description": "only cards with this label, by name",
+        "description": "only cards with this label, by name or ID",
         "type": "string"
       },
       "limit": {
@@ -39,11 +39,11 @@
         "type": "integer"
       },
       "list": {
-        "description": "only this list, by name",
+        "description": "only this list, by name or ID",
         "type": "string"
       },
       "project": {
-        "description": "only boards of this project, by name",
+        "description": "only boards of this project, by name or ID",
         "type": "string"
       },
       "query": {

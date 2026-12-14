@@ -9,7 +9,7 @@
     "additionalProperties": false,
     "properties": {
       "add_assignees": {
-        "description": "people to assign, by name; \"me\" is you",
+        "description": "people to assign, by name or ID; \"me\" is you",
         "items": {
           "type": "string"
         },
@@ -19,7 +19,7 @@
         ]
       },
       "add_labels": {
-        "description": "label names to add; a name the board lacks is an error unless create_labels is set",
+        "description": "labels to add, by name or ID; a name the board lacks is an error unless create_labels is set",
         "items": {
           "type": "string"
         },
@@ -62,7 +62,7 @@
         ]
       },
       "remove_assignees": {
-        "description": "people to unassign, by name",
+        "description": "people to unassign, by name or ID",
         "items": {
           "type": "string"
         },
@@ -72,7 +72,7 @@
         ]
       },
       "remove_labels": {
-        "description": "label names to remove",
+        "description": "labels to remove, by name or ID",
         "items": {
           "type": "string"
         },

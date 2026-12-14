@@ -48,7 +48,7 @@ type taskChangeInput struct {
 	Position  string  `json:"position,omitempty" jsonschema:"top or bottom of its checklist"`
 	After     string  `json:"after,omitempty" jsonschema:"put the task right after this task (ID) of its checklist"`
 	Before    string  `json:"before,omitempty" jsonschema:"put the task right before this task (ID) of its checklist"`
-	Assignee  *string `json:"assignee,omitempty" jsonschema:"assign the task to a board member by name, or me; an empty string removes the assignee"`
+	Assignee  *string `json:"assignee,omitempty" jsonschema:"assign the task to a board member by name or ID, or me; an empty string removes the assignee"`
 }
 
 type updateTasksInput struct {

@@ -12,12 +12,12 @@ import (
 
 type createCardInput struct {
 	Board        string   `json:"board" jsonschema:"board to create the card on (ID, URL or name)"`
-	List         string   `json:"list,omitempty" jsonschema:"list to put it in, by name (default: the board's first active list)"`
+	List         string   `json:"list,omitempty" jsonschema:"list to put it in, by name or ID (default: the board's first active list)"`
 	Title        string   `json:"title" jsonschema:"card title"`
 	Description  string   `json:"description,omitempty" jsonschema:"card description (markdown)"`
-	Labels       []string `json:"labels,omitempty" jsonschema:"label names; a name the board lacks is an error unless create_labels is set"`
+	Labels       []string `json:"labels,omitempty" jsonschema:"labels, by name or ID; a name the board lacks is an error unless create_labels is set"`
 	CreateLabels bool     `json:"create_labels,omitempty" jsonschema:"create the labels the board lacks, each in a colour picked from its name (default false, so a typo is not made into a new label)"`
-	Assignees    []string `json:"assignees,omitempty" jsonschema:"people to assign, by name; \"me\" is you"`
+	Assignees    []string `json:"assignees,omitempty" jsonschema:"people to assign, by name or ID; \"me\" is you"`
 	Due          string   `json:"due,omitempty" jsonschema:"due date: YYYY-MM-DD, YYYY-MM-DD HH:MM or RFC 3339"`
 	Position     string   `json:"position,omitempty" jsonschema:"top (default) or bottom of the list"`
 }
@@ -37,11 +37,11 @@ type updateCardInput struct {
 	Description     *string  `json:"description,omitempty" jsonschema:"new description (markdown); it replaces the whole text, and an empty string clears it"`
 	Due             *string  `json:"due,omitempty" jsonschema:"due date: YYYY-MM-DD, YYYY-MM-DD HH:MM or RFC 3339; an empty string clears it"`
 	DueCompleted    *bool    `json:"due_completed,omitempty" jsonschema:"mark the due date done (true) or not done (false)"`
-	AddLabels       []string `json:"add_labels,omitempty" jsonschema:"label names to add; a name the board lacks is an error unless create_labels is set"`
+	AddLabels       []string `json:"add_labels,omitempty" jsonschema:"labels to add, by name or ID; a name the board lacks is an error unless create_labels is set"`
 	CreateLabels    bool     `json:"create_labels,omitempty" jsonschema:"create the labels the board lacks, each in a colour picked from its name (default false, so a typo is not made into a new label)"`
-	RemoveLabels    []string `json:"remove_labels,omitempty" jsonschema:"label names to remove"`
-	AddAssignees    []string `json:"add_assignees,omitempty" jsonschema:"people to assign, by name; \"me\" is you"`
-	RemoveAssignees []string `json:"remove_assignees,omitempty" jsonschema:"people to unassign, by name"`
+	RemoveLabels    []string `json:"remove_labels,omitempty" jsonschema:"labels to remove, by name or ID"`
+	AddAssignees    []string `json:"add_assignees,omitempty" jsonschema:"people to assign, by name or ID; \"me\" is you"`
+	RemoveAssignees []string `json:"remove_assignees,omitempty" jsonschema:"people to unassign, by name or ID"`
 	Stopwatch       string   `json:"stopwatch,omitempty" jsonschema:"start, stop or reset the card's stopwatch"`
 }
 

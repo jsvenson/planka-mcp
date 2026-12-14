@@ -10,7 +10,7 @@
     "additionalProperties": false,
     "properties": {
       "assignees": {
-        "description": "people to assign, by name; \"me\" is you",
+        "description": "people to assign, by name or ID; \"me\" is you",
         "items": {
           "type": "string"
         },
@@ -36,7 +36,7 @@
         "type": "string"
       },
       "labels": {
-        "description": "label names; a name the board lacks is an error unless create_labels is set",
+        "description": "labels, by name or ID; a name the board lacks is an error unless create_labels is set",
         "items": {
           "type": "string"
         },
@@ -46,7 +46,7 @@
         ]
       },
       "list": {
-        "description": "list to put it in, by name (default: the board's first active list)",
+        "description": "list to put it in, by name or ID (default: the board's first active list)",
         "type": "string"
       },
       "position": {

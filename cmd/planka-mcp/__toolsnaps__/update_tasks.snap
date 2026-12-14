@@ -26,7 +26,7 @@
               "type": "string"
             },
             "assignee": {
-              "description": "assign the task to a board member by name, or me; an empty string removes the assignee",
+              "description": "assign the task to a board member by name or ID, or me; an empty string removes the assignee",
               "type": [
                 "null",
                 "string"

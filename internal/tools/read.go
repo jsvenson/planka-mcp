@@ -36,16 +36,16 @@ type listBoardsInput struct {
 
 type getBoardInput struct {
 	Board string `json:"board" jsonschema:"board ID, board URL or board name"`
-	List  string `json:"list,omitempty" jsonschema:"only this list, by name, with up to 100 of its cards (default: every list)"`
+	List  string `json:"list,omitempty" jsonschema:"only this list, by name or ID, with up to 100 of its cards (default: every list)"`
 }
 
 type searchCardsInput struct {
 	Query           string `json:"query,omitempty" jsonschema:"words to find, each at the start of a word (oma finds Omas, not Automated); optional, omit to list cards matching the filters"`
 	Board           string `json:"board,omitempty" jsonschema:"only this board (ID, URL or name)"`
-	Project         string `json:"project,omitempty" jsonschema:"only boards of this project, by name"`
-	List            string `json:"list,omitempty" jsonschema:"only this list, by name"`
-	Label           string `json:"label,omitempty" jsonschema:"only cards with this label, by name"`
-	Assignee        string `json:"assignee,omitempty" jsonschema:"only cards assigned to this person, by name; \"me\" is you"`
+	Project         string `json:"project,omitempty" jsonschema:"only boards of this project, by name or ID"`
+	List            string `json:"list,omitempty" jsonschema:"only this list, by name or ID"`
+	Label           string `json:"label,omitempty" jsonschema:"only cards with this label, by name or ID"`
+	Assignee        string `json:"assignee,omitempty" jsonschema:"only cards assigned to this person, by name or ID; \"me\" is you"`
 	Due             string `json:"due,omitempty" jsonschema:"only cards due: overdue (past due and not marked done), today, this_week (Monday to Sunday), or none (no due date), in the server's time zone"`
 	IncludeArchived bool   `json:"include_archived,omitempty" jsonschema:"also search archived cards (default false)"`
 	Limit           int    `json:"limit,omitempty" jsonschema:"most cards to return (default 20, at most 100)"`
