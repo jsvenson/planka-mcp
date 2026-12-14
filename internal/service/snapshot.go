@@ -129,11 +129,13 @@ func (s *boardSnapshot) kanbanListByName(name string) (planka.List, error) {
 	return matchName("list", name, s.scope(), s.kanbanLists(), listLabel, listID)
 }
 
-// listByName finds a list by name. Besides the kanban lists it accepts the
-// reserved word "archive" for the board's archive list, but only when no
+// listByName finds a list by name. Besides the kanban lists it accepts two
+// names for the board's archive list: "(archived)", which results show an
+// archived card in, and the reserved word "archive", but that only when no
 // kanban list is called exactly that: a real column named "Archive" wins.
 func (s *boardSnapshot) listByName(name string) (planka.List, error) {
-	if normalize(name) == archiveWord && !slices.ContainsFunc(s.kanbanLists(), func(l planka.List) bool {
+	n := normalize(name)
+	if n == archivedList || n == archiveWord && !slices.ContainsFunc(s.kanbanLists(), func(l planka.List) bool {
 		return normalize(listLabel(l)) == archiveWord
 	}) {
 		if a := s.archiveList(); a != nil {

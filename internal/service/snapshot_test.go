@@ -182,6 +182,9 @@ func TestSnapshotListCalledArchiveBeatsReservedWord(t *testing.T) {
 	got, err := newSnapshot(snap.resp).listByName("ARCHIVE")
 	require.NoError(t, err)
 	assert.Equal(t, "801", got.ID, "an exact kanban list name wins")
+	got, err = newSnapshot(snap.resp).listByName(" (Archived) ")
+	require.NoError(t, err)
+	assert.Equal(t, "archive", got.Type, "(archived), as results show it, still means the archive")
 
 	// A list whose name only starts with the word does not stop it meaning the archive.
 	snap.resp.Included.Lists = append(slices.Clone(base),

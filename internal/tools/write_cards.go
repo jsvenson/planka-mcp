@@ -27,7 +27,7 @@ type createCardInput struct {
 type moveCardInput struct {
 	Card     string `json:"card" jsonschema:"card ID, card URL, or title (or part of it)"`
 	Board    string `json:"board,omitempty" jsonschema:"board to look for the card on when card is a title (ID, URL or name); it is not the destination"`
-	List     string `json:"list" jsonschema:"destination list, by name on the destination board, or archive"`
+	List     string `json:"list" jsonschema:"destination list, by name or ID on the destination board, or archive; (archived) always means the archive, even on a board with a list called Archive"`
 	ToBoard  string `json:"to_board,omitempty" jsonschema:"destination board when moving across boards (default: the card's own board)"`
 	Position string `json:"position,omitempty" jsonschema:"top (default) or bottom of the list"`
 }

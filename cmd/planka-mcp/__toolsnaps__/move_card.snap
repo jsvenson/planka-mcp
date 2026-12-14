@@ -17,7 +17,7 @@
         "type": "string"
       },
       "list": {
-        "description": "destination list, by name on the destination board, or archive",
+        "description": "destination list, by name or ID on the destination board, or archive; (archived) always means the archive, even on a board with a list called Archive",
         "type": "string"
       },
       "position": {
