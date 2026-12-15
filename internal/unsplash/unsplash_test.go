@@ -274,3 +274,11 @@ func TestSearchErrors(t *testing.T) {
 	require.Error(t, err)
 	assert.Contains(t, err.Error(), "check UNSPLASH_ACCESS_KEY")
 }
+
+func TestCheckImagePathTakesOnePhotoSegment(t *testing.T) {
+	require.NoError(t, checkImagePath("/photo-1506744038136-46273834b3fb"))
+	require.ErrorIs(t, checkImagePath("/premium_photo-1506744038136"), errPlus)
+	for _, p := range []string{"/photo-", "/photo-1/../../x", "/photo-1/x", "/photo-1.jpg", "/x"} {
+		assert.Error(t, checkImagePath(p), p)
+	}
+}

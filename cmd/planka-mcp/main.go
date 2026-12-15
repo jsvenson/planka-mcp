@@ -80,7 +80,7 @@ func main() {
 		logger.Warn("PLANKA_USERNAME and PLANKA_PASSWORD are set, so PLANKA_API_KEY is ignored")
 	}
 	if msg := cfg.plainHTTPWarning(); msg != "" {
-		logger.Warn(msg)
+		logger.Warn("insecure PLANKA_URL", "detail", msg) // gosec G706 wants a constant message
 	}
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)

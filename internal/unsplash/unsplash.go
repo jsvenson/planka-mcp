@@ -199,14 +199,14 @@ func (c *Client) found(p apiPhoto) (Found, bool) {
 		ID:           p.ID,
 		Description:  clean(cmp.Or(p.AltDescription, p.Description), maxDescription),
 		Image:        p.URLs.Small, // as Unsplash gave it: its guidelines ask for its own links
-		Page:         c.site.JoinPath("photos", p.ID).String() + "?" + utm,
+		Page:         c.site.JoinPath("photos", url.PathEscape(p.ID)).String() + "?" + utm,
 		Photographer: clean(p.User.Name, maxName),
 	}
 	if hexColor.MatchString(p.Color) {
 		f.Color = p.Color
 	}
 	if p.User.Username != "" && !strings.ContainsFunc(p.User.Username, func(r rune) bool { return !isIDRune(r) }) {
-		f.Profile = c.site.JoinPath("@"+p.User.Username).String() + "?" + utm
+		f.Profile = c.site.JoinPath("@"+url.PathEscape(p.User.Username)).String() + "?" + utm
 	}
 	return f, true
 }
@@ -241,7 +241,7 @@ func (c *Client) photoPage(ctx context.Context, id string) (*Photo, error) {
 			"or give the photo's image link instead (images.unsplash.com/photo-…, from \"Copy image address\" on the photo)")
 	}
 	var found apiPhoto
-	err := c.apiGet(ctx, c.api.JoinPath("photos", id).String(), &found)
+	err := c.apiGet(ctx, c.api.JoinPath("photos", url.PathEscape(id)).String(), &found)
 	if errors.Is(err, errNotFound) {
 		return nil, fmt.Errorf("no Unsplash photo %q", id)
 	}
@@ -352,12 +352,15 @@ func isIDRune(r rune) bool {
 	return r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || r == '-' || r == '_'
 }
 
-// checkImagePath accepts the path of a free Unsplash image.
+// checkImagePath accepts the path of a free Unsplash image: one segment,
+// "/photo-" and ID characters, so no "/" or ".." can lead elsewhere on the
+// image host.
 func checkImagePath(p string) error {
+	rest, ok := strings.CutPrefix(p, "/photo-")
 	switch {
 	case strings.HasPrefix(p, "/premium_photo-"):
 		return errPlus
-	case !strings.HasPrefix(p, "/photo-"):
+	case !ok || rest == "" || strings.ContainsFunc(rest, func(r rune) bool { return !isIDRune(r) }):
 		return fmt.Errorf("%q is not an Unsplash photo", p)
 	}
 	return nil
@@ -366,7 +369,7 @@ func checkImagePath(p string) error {
 // fetch reads the image at an images.unsplash.com path, Width pixels wide as a
 // JPEG.
 func (c *Client) fetch(ctx context.Context, imagePath string) (*Photo, error) {
-	u := c.images.JoinPath(imagePath)
+	u := c.images.JoinPath(url.PathEscape(strings.TrimPrefix(imagePath, "/"))) // checkImagePath vetted it
 	u.RawQuery = url.Values{"w": {strconv.Itoa(Width)}, "q": {"80"}, "fm": {"jpg"}, "fit": {"max"}}.Encode()
 	resp, err := c.get(ctx, u.String(), nil)
 	if err != nil {

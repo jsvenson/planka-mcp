@@ -30,8 +30,9 @@ const (
 	appDir        = "planka-mcp"
 	cacheFileName = "update-check.json"
 
-	// The cache holds no secret, so it is readable by others.
-	cacheDirMode  = 0o755
+	// The cache holds no secret, but its directory is 0o750, the most gosec
+	// G301 allows, so only the owner and the group can reach the file.
+	cacheDirMode  = 0o750
 	cacheFileMode = 0o644
 
 	// maxResponseBytes caps how much of the GitHub response is read.

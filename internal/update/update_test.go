@@ -270,7 +270,7 @@ func TestChecker_CacheIsReadableAndCarriesNoTempFiles(t *testing.T) {
 	assert.Equal(t, fs.FileMode(0o644), fi.Mode().Perm())
 	di, err := os.Stat(filepath.Dir(c.CachePath))
 	require.NoError(t, err)
-	assert.Equal(t, fs.FileMode(0o755), di.Mode().Perm())
+	assert.Equal(t, fs.FileMode(0o750), di.Mode().Perm())
 	entries, err := os.ReadDir(filepath.Dir(c.CachePath))
 	require.NoError(t, err)
 	require.Len(t, entries, 1)
