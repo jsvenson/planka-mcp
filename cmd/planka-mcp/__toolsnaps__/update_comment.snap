@@ -4,7 +4,7 @@
     "openWorldHint": false,
     "readOnlyHint": false
   },
-  "description": "Use this to edit the text of a comment on a Planka card; it replaces the old text. Returns the comment's id.",
+  "description": "Use this to edit the text of a comment on a Planka card; it replaces the old text. A text with an [inline image ...] placeholder is refused, as it would delete the image pasted there. Returns the comment's id.",
   "inputSchema": {
     "additionalProperties": false,
     "properties": {

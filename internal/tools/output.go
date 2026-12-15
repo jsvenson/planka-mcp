@@ -290,20 +290,6 @@ func toComments(comments []service.Comment) []commentOut {
 	return out
 }
 
-// fitComments keeps the first comments whose text fits in chars characters.
-// The first one is always kept, however long, so a long comment is never
-// skipped over.
-func fitComments(comments []commentOut, chars int) []commentOut {
-	used := 0
-	for i, c := range comments {
-		used += len(c.Text)
-		if i > 0 && used > chars {
-			return comments[:i]
-		}
-	}
-	return comments
-}
-
 func toTaskOut(t service.Task) taskOut {
 	out := taskOut{ID: t.ID, Name: t.Name, Done: t.Completed, Checklist: t.Checklist, Assignee: t.Assignee}
 	if t.Linked != nil {

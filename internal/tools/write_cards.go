@@ -115,7 +115,7 @@ func registerCardWriteTools(server *mcp.Server, cards CardService, zone string, 
 		Title: "Update card",
 		Description: "Use this to edit a Planka card's title, description, due date, labels, assignees or stopwatch. " +
 			"Fields left out or null stay as they are, and an empty string clears description or due; " +
-			"description replaces the whole text, so read it with get_card first to append. " +
+			"description replaces the whole text, so to add to it or change part of it use edit_description; a text with an [inline image ...] placeholder from get_card is refused, as it would delete the image. " +
 			"Returns the card as a compact line with its web url, plus created_labels when create_labels made labels the board lacked.",
 		Annotations: idempotent,
 		InputSchema: updateSchema,
@@ -157,6 +157,9 @@ func moveCard(cards CardService, links cardLinks) func(context.Context, *mcp.Cal
 
 func updateCard(cards CardService, links cardLinks) func(context.Context, *mcp.CallToolRequest, updateCardInput) (*mcp.CallToolResult, any, error) {
 	return func(ctx context.Context, _ *mcp.CallToolRequest, in updateCardInput) (*mcp.CallToolResult, any, error) {
+		if err := refusePlaceholders(in.Description); err != nil {
+			return errorResult(err)
+		}
 		res, err := cards.Update(ctx, service.UpdateCard{
 			Card:  service.CardRef{Ref: in.Card, Board: in.Board},
 			Title: in.Title, Description: in.Description, Due: in.Due, DueCompleted: in.DueCompleted,

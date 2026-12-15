@@ -4,7 +4,7 @@
     "openWorldHint": false,
     "readOnlyHint": false
   },
-  "description": "Use this to edit a Planka card's title, description, due date, labels, assignees or stopwatch. Fields left out or null stay as they are, and an empty string clears description or due; description replaces the whole text, so read it with get_card first to append. Returns the card as a compact line with its web url, plus created_labels when create_labels made labels the board lacked.",
+  "description": "Use this to edit a Planka card's title, description, due date, labels, assignees or stopwatch. Fields left out or null stay as they are, and an empty string clears description or due; description replaces the whole text, so to add to it or change part of it use edit_description; a text with an [inline image ...] placeholder from get_card is refused, as it would delete the image. Returns the card as a compact line with its web url, plus created_labels when create_labels made labels the board lacked.",
   "inputSchema": {
     "additionalProperties": false,
     "properties": {

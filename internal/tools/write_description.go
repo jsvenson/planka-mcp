@@ -45,6 +45,8 @@ func registerDescriptionTools(server *mcp.Server, cards CardService) {
 		Title: "Edit description",
 		Description: "Use this to change part of a Planka card's description without resending it: replace or extend a section, or replace exact text. " +
 			"Read get_card description=outline first and pass its description_version. The rest of the text is kept as it is. " +
+			"Replacing the body of a section deletes the images pasted into it, which get_card shows as [inline image ...] placeholders: " +
+			"use find or append there. A new text with a placeholder is refused. " +
 			"Returns a unified diff and the new description_version.",
 		Annotations: idempotent,
 	}, editDescription(cards))
@@ -54,6 +56,9 @@ func editDescription(cards CardService) func(context.Context, *mcp.CallToolReque
 	return func(ctx context.Context, _ *mcp.CallToolRequest, in editDescriptionInput) (*mcp.CallToolResult, any, error) {
 		edits := make([]service.DescriptionEdit, len(in.Edits))
 		for i, e := range in.Edits {
+			if err := refusePlaceholders(e.Body, e.Append, e.Replace); err != nil {
+				return errorResult(fmt.Errorf("edit %d: %w", i+1, err))
+			}
 			edits[i] = service.DescriptionEdit{Section: e.Section, Body: e.Body, Append: e.Append, Find: e.Find, Replace: e.Replace}
 		}
 		res, err := cards.EditDescription(ctx, service.EditDescription{
