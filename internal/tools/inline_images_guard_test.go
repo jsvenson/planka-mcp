@@ -30,11 +30,10 @@ func pngOf(t *testing.T, width, height int) []byte {
 }
 
 // webpOf is the header of an extended WebP file of that size.
-func webpOf(width, height int) []byte {
+func webpOf(width, height uint16) []byte {
 	b := append([]byte("RIFF\x16\x00\x00\x00WEBPVP8X\x0a\x00\x00\x00"), make([]byte, 10)...)
-	for i, n := range []int{width - 1, height - 1} {
-		b[24+3*i], b[25+3*i], b[26+3*i] = byte(n), byte(n>>8), byte(n>>16)
-	}
+	binary.LittleEndian.PutUint16(b[24:], width-1) // each side has 3 bytes, the third stays 0
+	binary.LittleEndian.PutUint16(b[27:], height-1)
 	return b
 }
 
