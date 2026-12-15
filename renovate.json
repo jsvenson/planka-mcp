@@ -7,7 +7,7 @@
   "timezone": "Europe/Berlin",
   "schedule": ["* 0-5 * * 1"],
   "prHourlyLimit": 0,
-  "postUpdateOptions": ["gomodTidy"],
+  "postUpdateOptions": ["gomodTidy", "gomodUpdateImportPaths"],
   "packageRules": [
     {
       "description": "One PR for the Go modules.",
