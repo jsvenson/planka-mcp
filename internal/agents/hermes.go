@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"slices"
 
-	"go.yaml.in/yaml/v3"
+	"go.yaml.in/yaml/v4"
 )
 
 // hermesServersKey is the key that holds the MCP servers in Hermes's config.
