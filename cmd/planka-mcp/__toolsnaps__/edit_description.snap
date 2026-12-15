@@ -4,7 +4,7 @@
     "openWorldHint": false,
     "readOnlyHint": false
   },
-  "description": "Use this to change part of a Planka card's description without resending it: replace or extend a section, or replace exact text. Read get_card description=outline first and pass its description_version. The rest of the text is kept as it is. Returns a unified diff and the new description_version.",
+  "description": "Use this to change part of a Planka card's description without resending it: replace or extend a section, or replace exact text. Read get_card description=outline first and pass its description_version. The rest of the text is kept as it is. Replacing the body of a section deletes the images pasted into it, which get_card shows as [inline image ...] placeholders: use find or append there. A new text with a placeholder is refused. Returns a unified diff and the new description_version.",
   "inputSchema": {
     "additionalProperties": false,
     "properties": {

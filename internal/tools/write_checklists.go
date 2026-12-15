@@ -72,9 +72,10 @@ func registerChecklistWriteTools(server *mcp.Server, comments CommentService, ta
 	}, addComment(comments))
 
 	addTool(server, &mcp.Tool{
-		Name:        "update_comment",
-		Title:       "Edit comment",
-		Description: "Use this to edit the text of a comment on a Planka card; it replaces the old text. Returns the comment's id.",
+		Name:  "update_comment",
+		Title: "Edit comment",
+		Description: "Use this to edit the text of a comment on a Planka card; it replaces the old text. " +
+			"A text with an [inline image ...] placeholder is refused, as it would delete the image pasted there. Returns the comment's id.",
 		Annotations: idempotent,
 	}, updateComment(comments))
 
@@ -125,6 +126,9 @@ func addComment(comments CommentService) func(context.Context, *mcp.CallToolRequ
 
 func updateComment(comments CommentService) func(context.Context, *mcp.CallToolRequest, updateCommentInput) (*mcp.CallToolResult, any, error) {
 	return func(ctx context.Context, _ *mcp.CallToolRequest, in updateCommentInput) (*mcp.CallToolResult, any, error) {
+		if err := refusePlaceholders(&in.Text); err != nil {
+			return errorResult(err)
+		}
 		if err := comments.Update(ctx, in.CommentID, in.Text); err != nil {
 			return errorResult(err)
 		}
